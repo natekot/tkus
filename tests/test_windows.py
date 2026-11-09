@@ -18,6 +18,7 @@ import shutil
 import sqlite3
 import tempfile
 import unittest
+from unittest import mock
 
 from tkus import hooks, paths
 from tkus.providers import copilot
@@ -93,7 +94,8 @@ class TestWindowsShapeDetection(unittest.TestCase):
         self.assertFalse(paths.is_within("C:\\git\\other", "C:/git/ctrl"))
 
     def test_posix_backslash_filename_still_not_split(self):
-        self.assertFalse(paths.is_within("/a\\b", "/a/b"))
+        with mock.patch.object(paths, "on_windows", return_value=False):
+            self.assertFalse(paths.is_within("/a\\b", "/a/b"))
 
 
 class TestWindowsCollectionEndToEnd(unittest.TestCase):

@@ -1,0 +1,1 @@
+{"at": "2026-11-09T18:01:59.283Z", "currency": "USD", "parent": "be0754db9384745bfd0915d6e88f3fad565f41dc", "providers": [{"cr": 967651, "cw1h": 35452, "in": 50, "model": "claude-opus-5-5", "out": 5972, "provider": "claude-code", "reqs": 22, "usd": 0.5967862}], "rates_version": "2026-08", "since": null, "until": "2026-11-09T18:01:59.283Z", "usd": 0.5967862}

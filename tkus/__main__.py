@@ -1045,14 +1045,15 @@ def _billed(args) -> float:
     # isatty alone is not enough: on Windows NUL is a character device.
     if not sys.stdin.isatty():
         sys.exit(missing)
-    try:
-        text = input("Run /usage in Claude Code; month-to-date spend in USD: ")
-    except EOFError:
-        sys.exit("\n" + missing)
-    try:
-        return float(text.strip().lstrip("$").replace(",", ""))
-    except ValueError:
-        sys.exit("tkus: not an amount: %r" % text)
+    while True:
+        try:
+            text = input("Run /usage in Claude Code; month-to-date spend in USD: ")
+        except EOFError:
+            sys.exit("\n" + missing)
+        try:
+            return float(text.strip().lstrip("$").replace(",", ""))
+        except ValueError:
+            print("tkus: not an amount: %r" % text, file=sys.stderr)
 
 
 def _audit_history(path: str) -> List[dict]:

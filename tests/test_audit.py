@@ -6,6 +6,8 @@ whole account, so the audit reads transcripts directly and ignores the ledger.
 
 from __future__ import annotations
 
+import argparse
+import io
 import json
 import os
 import shutil
@@ -13,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from . import fixtures
 
@@ -99,6 +102,17 @@ class TestAudit(AuditHarness):
         self.assertNotEqual(code, 0)
         self.assertIn("--billed", text)
         self.assertFalse(os.path.exists(self.history))
+
+    def test_bad_amount_prompts_again(self):
+        from tkus.__main__ import _billed
+        args = argparse.Namespace(billed=None)
+        with mock.patch.object(sys.stdin, "isatty", return_value=True), \
+                mock.patch("builtins.input",
+                           side_effect=["/usage", "$1,234.50"]) as ask, \
+                mock.patch("sys.stderr", new_callable=io.StringIO) as err:
+            self.assertEqual(_billed(args), 1234.5)
+        self.assertEqual(ask.call_count, 2)
+        self.assertIn("not an amount: '/usage'", err.getvalue())
 
     def test_text_report(self):
         self.write()
