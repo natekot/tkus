@@ -349,7 +349,7 @@ def compute_cost_from_totals(totals_by_model, table, when):
             subtotal += aiu * aiu_rate
             cost.aiu_per_provider[t.provider] = (
                 cost.aiu_per_provider.get(t.provider, 0.0) + aiu)
-        elif t.provider == "claude-code":
+        elif t.provider in ("claude-code", "pi"):
             rate = table.rate_for(t.model, "standard", when)
             if rate is None:
                 unpriced.add(t.model)

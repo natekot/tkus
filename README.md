@@ -2,8 +2,8 @@
 
 Attribute AI agent token usage and cost to your git history.
 
-`tkus` reads the records that **Claude Code** and **GitHub Copilot CLI** already
-write to your machine, and records the cost in a ledger tracked in your
+`tkus` reads the records that **Claude Code**, **GitHub Copilot CLI**, and **Pi**
+already write to your machine, and records the cost in a ledger tracked in your
 repository — so you can answer *"what did this feature cost to build?"*
 
 ```sh
@@ -18,7 +18,7 @@ TOTAL                                39.51  USD
 
 **Commit messages are never modified.** The cost lives in `.tkus/`, a tracked
 file, which is what lets it survive squash+merge — see [Why a
-ledger](#why-a-ledger). There is no daemon, no CI, and no network access: both
+ledger](#why-a-ledger). There is no daemon, no CI, and no network access: the
 agents already record their usage durably on disk, so the numbers are computed at
 commit time from data that is already there.
 
@@ -55,14 +55,15 @@ commit time from data that is already there.
 |---|---|---|
 | Claude Code | `~/.claude/projects/*/*.jsonl` | Token counts × bundled rate table |
 | GitHub Copilot CLI | `~/.copilot/session-store.db` | AI Units the provider itself recorded |
+| Pi | `~/.pi/agent/sessions/*/*.jsonl` | Token counts × bundled rate table |
 
-Both are read **read-only** and need no configuration. If an agent isn't
-installed it contributes nothing, and a machine with only one agent — or neither
-— still commits normally.
+Session stores are read-only. Pi also honors `PI_CODING_AGENT_DIR`, reading the
+`sessions` directory within it. Sessions stored outside that tree (for example
+with Pi's `--session-dir`) and sessions not persisted to disk are not collected.
+Missing stores do not prevent commits.
 
-Not supported: Copilot's **IDE/editor** integration (only the CLI writes the
-database `tkus` reads), and OpenAI Codex (no adapter — see
-[Other agents](#other-agents)).
+Not supported: Copilot's **IDE/editor** integration and standalone **Codex CLI**
+sessions. Codex models used through Pi are supported.
 
 ---
 
@@ -736,9 +737,11 @@ matters: a new branch has no ledger file of its own, so deriving the window from
 it would reopen from the beginning and re-attribute work already recorded on
 another branch.
 
-**Matching usage to a repository** differs per agent. Claude Code records the
-working directory, so sessions match by path, including sessions started in
-subdirectories. Copilot matches on the `owner/name` of your `origin` remote,
+**Matching usage to a repository** differs per agent. Claude Code and Pi record
+working directories, so sessions match by path, including sessions started in
+subdirectories. Pi uses the session header's working directory and the timestamp
+of each on-disk assistant message, and does not count history copied into a fork.
+Copilot matches on the `owner/name` of your `origin` remote,
 because its recorded working directory can come from a different machine or
 operating system entirely.
 
@@ -789,6 +792,18 @@ billionths of a GitHub AI Unit. GitHub documents 1 AI Unit = $0.01, which is the
   while also counting cache reads would overstate the input line ~48×.
 - **Self-hosted endpoints are free and reported as such** — token counts with zero
   dollars, labelled unbilled rather than flagged as a missing rate.
+
+### Pi
+
+Pi appears as `pi` in the ledger and reports. `tkus` uses token counts rather
+than Pi's embedded cost estimate. For supported Codex models it uses [OpenAI
+standard API list prices](https://developers.openai.com/api/docs/pricing),
+including separate cached-input prices and long-context rates where applicable.
+Pi already separates uncached input from cache reads and writes. It does not
+report a cache-write TTL, so `tkus` prices writes at the short-TTL rate. The
+estimate is not your Codex subscription charge and does not model non-standard
+service tiers. Models with no matching rate still contribute tokens and are
+flagged as unpriced.
 
 ### What the figure excludes
 
@@ -928,9 +943,10 @@ works the same way.
 
 ## Privacy
 
-Both agents' local stores contain your full prompts and the model's responses.
-`tkus` reads **only** usage, model, timestamp, and repository/working-directory
-fields. No prompt or response text is ever written anywhere.
+Agents' local stores contain your full prompts and the model's responses.
+`tkus` uses only usage, model, timestamp, IDs for deduplication, and
+repository/working-directory metadata. No prompt or response text is written
+by `tkus`.
 
 For Copilot the database also holds `turns.user_message`,
 `turns.assistant_response`, `sessions.summary`, and full-text search tables. The
@@ -993,11 +1009,8 @@ per-developer spend visible to everyone with repository access.
 
 ### Other agents
 
-Claude Code and GitHub Copilot CLI are implemented behind a provider seam
-(`tkus/providers/base.py`) that further adapters can slot into — one module plus a
-`register()` call. Codex is not included: it isn't installed on any machine
-available to this project, so an adapter would be written against a format that
-could not be verified or tested.
+Claude Code, GitHub Copilot CLI, and Pi use the provider seam
+(`tkus/providers/base.py`). There is no adapter for standalone Codex CLI sessions.
 
 ---
 
@@ -1027,6 +1040,6 @@ prefix. `python3 -m unittest discover -s tests -t .` runs the same suite
 serially. Most of its time is process spawns -- every real commit runs git,
 sh and two Python hooks -- which is why it is worth running in parallel.
 
-The suite includes regressions pinned to redacted snapshots of real agent data
-for both providers, and exercises squash, amend, abandonment, and branch
-switching against real git operations rather than reasoning about them.
+The suite includes regressions using redacted agent data and sanitized Pi
+session fixtures, and exercises squash, amend, abandonment, and branch switching
+against real git operations.

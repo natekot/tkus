@@ -4,7 +4,8 @@
   "_aiu": "GitHub AI Units: docs state 1 AI credit = $0.01 USD. Copilot records\n            the exact AIU it charged per request, so no per-model Copilot rates are needed.",
   "usd_per_aiu": 0.01,
   "_units": "input/output are USD per 1,000,000 tokens (MTok)",
-  "_note": "Anthropic first-party list prices. Bedrock and Vertex are partner-operated with separate pricing; negotiated rates differ. Override via .tkus.json or ~/.config/tkus/rates.json.",
+  "_note": "Anthropic and OpenAI first-party list prices. Bedrock and Vertex are partner-operated with separate pricing; negotiated rates differ. Override via .tkus.json or ~/.config/tkus/rates.json.",
+  "_openai_source": "Verified standard rates for Pi's openai-codex model IDs (1.6.0 and 0.73.1 catalogs): https://developers.openai.com/api/docs/pricing and https://developers.openai.com/api/docs/models",
 
   "multipliers": {
     "cache_write_1h": 2.0,
@@ -34,6 +35,83 @@
   },
 
   "models": {
+    "gpt-5.1": {
+      "standard": [{"from": null, "until": null, "input": 1.25, "output": 10.0}]
+    },
+    "gpt-5.1-codex-max": {
+      "standard": [{"from": null, "until": null, "input": 1.25, "output": 10.0}]
+    },
+    "gpt-5.1-codex-mini": {
+      "standard": [{"from": null, "until": null, "input": 0.25, "output": 2.0}]
+    },
+    "gpt-5.2": {
+      "standard": [{"from": null, "until": null, "input": 1.75, "output": 14.0}]
+    },
+    "gpt-5.2-codex": {
+      "standard": [{"from": null, "until": null, "input": 1.75, "output": 14.0}]
+    },
+    "gpt-5.3-codex": {
+      "standard": [{"from": null, "until": null, "input": 1.75, "output": 14.0}]
+    },
+    "gpt-5.4": {
+      "standard": [{"from": null, "until": null, "input": 2.50, "output": 15.0,
+                    "long_context": {"above": 272000, "input": 5.0, "output": 22.50}}]
+    },
+    "gpt-5.4-mini": {
+      "standard": [{"from": null, "until": null, "input": 0.75, "output": 4.50}]
+    },
+    "gpt-5.5": {
+      "standard": [{"from": null, "until": null, "input": 5.0, "output": 30.0,
+                    "long_context": {"above": 272000, "input": 10.0, "output": 45.0}}]
+    },
+    "gpt-6.2-astra": {
+      "standard": [{"from": null, "until": null, "input": 8.0, "output": 40.0,
+                    "cache": {"cache_read": 0.40},
+                    "long_context": {"above": 272000, "input": 16.0, "output": 60.0,
+                                     "cache": {"cache_read": 0.80}}}]
+    },
+    "gpt-6.2-sol": {
+      "standard": [{"from": null, "until": null, "input": 2.0, "output": 10.0,
+                    "cache": {"cache_read": 0.10},
+                    "long_context": {"above": 272000, "input": 4.0, "output": 15.0,
+                                     "cache": {"cache_read": 0.20}}}]
+    },
+    "gpt-6.1-sol": {
+      "standard": [{"from": null, "until": null, "input": 2.0, "output": 10.0,
+                    "cache": {"cache_read": 0.10},
+                    "long_context": {"above": 272000, "input": 4.0, "output": 15.0,
+                                     "cache": {"cache_read": 0.20}}}]
+    },
+    "gpt-6.1-terra": {
+      "standard": [{"from": null, "until": null, "input": 1.0, "output": 5.0,
+                    "cache": {"cache_read": 0.05},
+                    "long_context": {"above": 272000, "input": 2.0, "output": 7.5,
+                                     "cache": {"cache_read": 0.10}}}]
+    },
+    "gpt-6-astra": {
+      "standard": [{"from": null, "until": null, "input": 10.0, "output": 50.0,
+                    "long_context": {"above": 272000, "input": 20.0, "output": 75.0}}]
+    },
+    "gpt-6-sol": {
+      "standard": [{"from": null, "until": null, "input": 2.0, "output": 10.0,
+                    "long_context": {"above": 272000, "input": 4.0, "output": 15.0}}]
+    },
+    "gpt-6-luna": {
+      "standard": [{"from": null, "until": null, "input": 0.10, "output": 0.50,
+                    "long_context": {"above": 272000, "input": 0.20, "output": 0.75}}]
+    },
+    "gpt-5.6-sol": {
+      "standard": [{"from": null, "until": null, "input": 4.0, "output": 20.0,
+                    "long_context": {"above": 272000, "input": 8.0, "output": 30.0}}]
+    },
+    "gpt-5.6-terra": {
+      "standard": [{"from": null, "until": null, "input": 2.0, "output": 12.0,
+                    "long_context": {"above": 272000, "input": 4.0, "output": 18.0}}]
+    },
+    "gpt-5.6-luna": {
+      "standard": [{"from": null, "until": null, "input": 0.20, "output": 1.20,
+                    "long_context": {"above": 272000, "input": 0.40, "output": 1.80}}]
+    },
     "claude-fable-5": {
       "standard": [{"from": null, "until": null, "input": 10.0, "output": 50.0}]
     },

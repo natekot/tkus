@@ -24,6 +24,7 @@ from .pricing import (RateTable, RateTableError, compute_cost,
                       compute_cost_from_totals)
 from .providers import claude_code  # noqa: F401  (registers the provider)
 from .providers import copilot  # noqa: F401  (registers the provider)
+from .providers import pi  # noqa: F401  (registers the provider)
 from .providers.base import (aggregate_by_model, collect_all, format_timestamp,
                              parse_timestamp)
 
@@ -324,7 +325,7 @@ def _print_table(totals, cost) -> None:
     for provider, aiu in sorted(cost.aiu_per_provider.items()):
         print("%s: %.6f AI Units" % (provider, aiu))
     unbilled = [t.model for t in rows
-                if not cost.per_model.get(t.key) and t.provider != "claude-code"]
+                if not cost.per_model.get(t.key) and t.provider == "copilot"]
     if unbilled:
         print("not billed by the provider (self-hosted endpoint): %s"
               % ", ".join(sorted(set(unbilled))))

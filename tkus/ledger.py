@@ -111,7 +111,7 @@ def fill_unpriced(entry, table):
     rows, delta, filled = [], 0.0, 0
     for row in entry.get("providers") or []:
         rows.append(row)
-        if (row.get("provider", "claude-code") != "claude-code" or "naiu" in row
+        if (row.get("provider", "claude-code") not in ("claude-code", "pi") or "naiu" in row
                 or not any(row.get(name) for name in PRICED)):
             continue
         try:

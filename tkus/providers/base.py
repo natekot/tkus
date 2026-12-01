@@ -154,12 +154,7 @@ def aggregate_by_model(records: Iterable[UsageRecord]) -> Dict[tuple, ModelTotal
 
 
 class Provider:
-    """Adapter interface. Implementations read a local transcript store.
-
-    Only Claude Code is implemented. Codex and Copilot would be written against
-    formats that could not be verified or tested on this machine, so they are
-    deliberately absent rather than speculative.
-    """
+    """Adapter interface for local session stores."""
 
     name = "base"
 
