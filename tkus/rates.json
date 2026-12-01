@@ -119,12 +119,20 @@
       "standard": [{"from": null, "until": null, "input": 10.0, "output": 50.0,
                     "cache": {"cache_read": 0.25}}]
     },
+    "claude-fable-5-2": {
+      "standard": [{"from": null, "until": null, "input": 8.0, "output": 40.0,
+                    "cache": {"cache_read": 0.20}}]
+    },
     "claude-mythos-5": {
       "standard": [{"from": null, "until": null, "input": 10.0, "output": 50.0}]
     },
     "claude-mythos-5-1": {
       "standard": [{"from": null, "until": null, "input": 10.0, "output": 50.0,
                     "cache": {"cache_read": 0.25}}]
+    },
+    "claude-mythos-5-2": {
+      "standard": [{"from": null, "until": null, "input": 8.0, "output": 40.0,
+                    "cache": {"cache_read": 0.20}}]
     },
     "claude-opus-5-5": {
       "standard": [{"from": null, "until": null, "input": 4.0, "output": 20.0,
