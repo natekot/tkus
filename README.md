@@ -796,7 +796,7 @@ billionths of a GitHub AI Unit. GitHub documents 1 AI Unit = $0.01, which is the
 ### Pi
 
 Pi appears as `pi` in the ledger and reports. `tkus` uses token counts rather
-than Pi's embedded cost estimate. For supported Codex models it uses [OpenAI
+than Pi's embedded cost estimate. For supported OpenAI models it uses [OpenAI
 standard API list prices](https://developers.openai.com/api/docs/pricing),
 including separate cached-input prices and long-context rates where applicable.
 Pi already separates uncached input from cache reads and writes. It does not

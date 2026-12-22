@@ -66,6 +66,26 @@ class TestRateRows(unittest.TestCase):
         # which would invent a tier the table does not offer.
         self.assertIsNone(_row(rows, "claude-haiku-4-5", "fast"))
 
+    def test_published_openai_rates(self):
+        rows = _rate_rows(self.table, AUGUST)
+        for model, prices in {
+            "gpt-6.3-astra": (8.0, 40.0, 0.40),
+            "gpt-5.5-pro": (30.0, 180.0, 30.0),
+            "gpt-5.4-nano": (0.20, 1.25, 0.02),
+            "gpt-4o-mini": (0.15, 0.60, 0.075),
+            "chat-latest": (5.0, 30.0, 0.50),
+        }.items():
+            with self.subTest(model=model):
+                row = _row(rows, model)
+                self.assertIsNotNone(row)
+                self.assertEqual((row["input"], row["output"], row["cache_read"]), prices)
+
+    def test_published_openai_long_context_rates(self):
+        threshold, prices, cache = self.table.long_context("gpt-6.3-astra", "standard", AUGUST)
+        self.assertEqual((threshold, prices, cache[-1]), (272000, (16.0, 60.0), 0.80))
+        threshold, prices, cache = self.table.long_context("gpt-5.5-pro", "standard", AUGUST)
+        self.assertEqual((threshold, prices, cache[-1]), (272000, (60.0, 270.0), 60.0))
+
     def test_rates_follow_the_date(self):
         """Every current rate is flat, so the same date logic must return the
         same numbers rather than silently stepping."""
